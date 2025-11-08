@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Quer Namorar Comigo?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;700&family=Sacramento&family=Love+Ya+Like+A+Sister&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: radial-gradient(circle at 50% 0%, #ffe4f7 0%, #ffc6e3 60%, #ffb6d5 100%);
+            font-family: 'Quicksand', Arial, sans-serif;
+            color: #df3e8a;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        /* Hello Kittys pequenas caindo */
+        .rain-hello-kitty {
+            pointer-events: none;
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: 999;
+            pointer-events: none;
+        }
+        .rain-hello-kitty img {
+            position: absolute;
+            width: 34px;
+            height: 34px;
+            opacity: 0.80;
+            animation: kittyfall linear infinite;
+            will-change: transform, opacity;
+            pointer-events: none;
+        }
+        @keyframes kittyfall {
+            0% {
+                transform: translateY(-40px) scale(1) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) scale(1.08) rotate(24deg);
+                opacity: 0;
+            }
+        }
+        /* Confete animado */
+        .confetti {
+            pointer-events: none;
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: 2000;
+        }
+        .confetti-piece {
+            position: absolute;
+            width: 32px; height: 32px;
+            will-change: transform, opacity;
+            opacity: 0.95;
+            animation: confetti-fall 1.5s cubic-bezier(.57,1.41,.72,.98) forwards;
+        }
+        @keyframes confetti-fall {
+            0% { opacity: 1; transform: scale(1.2) translateY(0) rotate(0deg);}
+            80% { opacity: 1;}
+            100% { opacity: 0; transform: scale(1) translateY(70vh) rotate(360deg);}
+        }
+        .container {
+            max-width: 800px;
+            background: rgba(255,255,255,0.96);
+            margin: 40px auto 32px auto;
+            border-radius: 38px;
+            box-shadow: 0 10px 38px #faacee90, 0 2px 4px #ffaec800;
+            padding: 38px 26px 26px 26px;
+            border: 5px double #ff8ac6;
+            position: relative;
+            z-index: 2;
+        }
+        .hello-kitty {
+            width: 95px;
+            display: block;
+            margin: 0 auto 12px auto;
+            filter: drop-shadow(0 0 10px #ffb6d5);
+            animation: kittypop 2.5s infinite alternate;
+        }
+        @keyframes kittypop {
+            0% {transform: scale(1) rotate(-2deg);}
+            100% {transform: scale(1.07) rotate(2deg);}
+        }
+        .decor {
+            position: absolute; width: 64px; z-index: 1;
+            opacity: 0.85;
+        }
+        .decor.tl { top: -38px; left: -24px; transform: rotate(-15deg);}
+        .decor.tr { top: -38px; right: -24px; transform: rotate(17deg);}
+        .decor.bl { bottom: -38px; left: -24px; transform: rotate(8deg);}
+        .decor.br { bottom: -38px; right: -24px; transform: rotate(-11deg);}
+        .hearts {
+            width: 100%; text-align: center; margin: 0 0 18px 0;
+        }
+        .heart {
+            display: inline-block;
+            width: 32px; height: 32px;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/3/3e/Emoji_u2764.svg') no-repeat center/contain;
+            animation: heartpop 2.5s infinite alternate;
+            margin: 0 2px;
+        }
+        .heart:nth-child(2) {animation-delay: .7s;}
+        .heart:nth-child(3) {animation-delay: 1.4s;}
+        @keyframes heartpop {
+            0% { transform: scale(1);}
+            100% { transform: scale(1.18) rotate(-7deg);}
+        }
+        h1 {
+            font-family: 'Sacramento', cursive;
+            font-size: 3.2em;
+            color: #e0529c;
+            text-align: center;
+            margin: 0 0 10px 0;
+            letter-spacing: 2px;
+            text-shadow:
+              0 1px 6px #fff6,
+              2px 2px 0 #ffb6d5,
+              0 0 16px #fff0f7;
+            position: relative;
+            z-index: 2;
+        }
+        .fotos {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 22px 0 10px 0;
+        }
+        .foto {
+            border: 5px solid #ff8ac6;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px #ffd6ec70, 0 1px 2px #faacee30;
+            width: 142px;
+            height: 142px;
+            background: linear-gradient(135deg, #fff6fa 60%, #ffe7f5 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .foto img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: filter .4s;
+        }
+        .foto::after {
+            content: "";
+            display: block;
+            position: absolute;
+            bottom: 5px; right: 9px; width: 36px; height: 32px;
+            background: url('https://pngimg.com/d/hello_kitty_PNG43.png') no-repeat center/contain;
+            opacity: 0.75;
+        }
+        .texto {
+            font-size: 1.26em;
+            line-height: 1.7;
+            color: #c24082;
+            background: linear-gradient(135deg, #fff8fc 70%, #ffe6fa 100%);
+            border-radius: 22px;
+            padding: 22px 16px 14px 18px;
+            box-shadow: 0 2px 12px #ffd6ec25, 0 0px 0 #fff0;
+            margin-bottom: 22px;
+            font-family: 'Love Ya Like A Sister', cursive, Arial, sans-serif;
+            border: 2.5px dashed #ffb6d5;
+            letter-spacing: .2px;
+            position: relative;
+            z-index: 2;
+        }
+        .pergunta {
+            font-family: 'Pacifico', cursive;
+            text-align: center;
+            font-size: 2.1em;
+            color: #e0529c;
+            margin: 38px 0 22px 0;
+            letter-spacing: 1.7px;
+            text-shadow: 0 2px 8px #ffd6ec80;
+            animation: perguntaPulse 2s infinite alternate;
+        }
+        @keyframes perguntaPulse {
+            0% { color: #e0529c;}
+            100% { color: #df3e8a;}
+        }
+        .btns-opcoes {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            margin: 28px 0 0 0;
+        }
+        .btn-opcao {
+            background: repeating-linear-gradient(90deg, #ffb6d5 0%, #ffc0cb 40%, #ffb6d5 100%);
+            color: #fff;
+            font-family: 'Pacifico', cursive;
+            font-size: 1.2em;
+            padding: 16px 38px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 18px #faacee30, 0 1px 2px #ffb6d580;
+            transition: transform 0.14s, background 0.18s;
+            letter-spacing: 1.1px;
+            text-shadow: 0 1px 6px #fff7;
+            outline: none;
+            position: relative;
+        }
+        .btn-opcao:hover {
+            transform: scale(1.08) rotate(-2deg);
+            background: repeating-linear-gradient(90deg, #ffc0cb 0%, #ffb6d5 100%);
+            box-shadow: 0 6px 28px #faacee60;
+        }
+        .assinatura {
+            text-align: center;
+            font-family: 'Sacramento', cursive;
+            font-size: 1.3em;
+            color: #e0529c;
+            opacity: 0.95;
+            margin-top: 32px;
+            letter-spacing: 1.5px;
+            background: #fff6;
+            border-radius: 16px;
+            padding: 10px 0 2px 0;
+        }
+        /* Mensagem central de confirmação */
+        .msg-final {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(255, 182, 213, 0.30);
+            z-index: 5000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn .7s;
+        }
+        .msg-final.active {
+            display: flex;
+            animation: fadeIn .7s;
+        }
+        @keyframes fadeIn {
+            0% { opacity: 0;}
+            100% { opacity: 1;}
+        }
+        .msg-final .caixa {
+            background: #fff;
+            border-radius: 32px;
+            padding: 48px 32px;
+            box-shadow: 0 12px 36px #faacee90;
+            border: 4px solid #ffb6d5;
+            font-family: 'Pacifico', cursive;
+            font-size: 2.1em;
+            color: #e0529c;
+            text-align: center;
+            position: relative;
+            animation: caixaPop .8s;
+        }
+        @keyframes caixaPop {
+          0%{ transform: scale(0.7); opacity: 0;}
+          80%{ transform: scale(1.1);}
+          100%{ transform: scale(1.0); opacity: 1;}
+        }
+        .msg-final .emoji {
+            font-size: 2em;
+            margin: 0 4px;
+            vertical-align: middle;
+        }
+        @media (max-width: 800px) {
+            .container { max-width: 98vw; padding: 4vw 1vw;}
+            .fotos { gap: 8px;}
+            .foto { width: 95px; height: 95px;}
+            .btns-opcoes { gap: 10px;}
+        }
+        @media (max-width: 500px) {
+            h1 { font-size: 2em;}
+            .fotos { flex-direction: column; gap: 14px;}
+            .foto { width: 98px; height: 98px;}
+            .btn-opcao { font-size: 1em; padding: 14px 10vw;}
+        }
+    </style>
+</head>
+<body>
+    <!-- Hello Kittys pequenas caindo -->
+    <div class="rain-hello-kitty">
+        <img src="https://pngimg.com/d/hello_kitty_PNG34.png" style="left:5vw; animation-duration: 7s; animation-delay: 0s;">
+        <img src="https://pngimg.com/d/hello_kitty_PNG34.png" style="left:15vw; animation-duration: 8s; animation-delay: 1.5s;">
+        <img src="https://pngimg.com/d/hello_kitty_PNG34.png" style="left:27vw; animation-duration: 6.4s; animation-delay: 2.7s;">
+        <img src="https://pngimg.com/d/hello_kitty_PNG34.png" style="left:33vw; animation-duration: 9s; animation-delay: 1.2s;">
+        <img src="https://pngimg.com/d/hello_kitty_PNG34.png" style="left:41vw; animation-duration: 7.2s; animation-delay: 3.1s;">
+        <img src="https://pngimg.com/d/hello_kitty_PNG34.png" style="left:52vw; animation-duration: 8.5s; animation-delay: 2.2s;">
+        <img src="https://pngimg.com/d/hello_kitty_PNG34.png" style="left:61vw; animation-duration: 7.6s; animation-delay: 0.6s;">
+        <img src="https://pngimg.com/d/hello_kitty_PNG34.png" style="left:67vw; animation-duration: 9.2s; animation-delay: 1.9s;">
+        <img src="https://pngimg.com/d/hello_kitty_PNG34.png" style="left:75vw; animation-duration: 7.6s; animation-delay: 4.2s;">
+        <img src="https://pngimg.com/d/hello_kitty_PNG34.png" style="left:81vw; animation-duration: 8.4s; animation-delay: 2.6s;">
+        <img src="https://pngimg.com/d/hello_kitty_PNG34.png" style="left:92vw; animation-duration: 6.7s; animation-delay: 0.9s;">
+    </div>
+    <!-- Confetti hearts and Hello Kittys (hidden until click) -->
+    <div class="confetti" id="confetti"></div>
+    <!-- Mensagem final -->
+    <div class="msg-final" id="msgFinal"><div class="caixa" id="caixaMsg"></div></div>
+    <div class="container">
+        <img class="decor tl" src="https://pngimg.com/d/hello_kitty_PNG39.png" alt="Hello Kitty">
+        <img class="decor tr" src="https://pngimg.com/d/hello_kitty_PNG43.png" alt="Hello Kitty">
+        <img class="decor bl" src="https://pngimg.com/d/hello_kitty_PNG41.png" alt="Hello Kitty">
+        <img class="decor br" src="https://pngimg.com/d/hello_kitty_PNG44.png" alt="Hello Kitty">
+        <div class="hearts">
+            <span class="heart"></span>
+            <span class="heart"></span>
+            <span class="heart"></span>
+        </div>
+        <img class="hello-kitty" src="https://pngimg.com/d/hello_kitty_PNG34.png" alt="Hello Kitty Central">
+        <h1>Oi, Meu Amor!</h1>
+        <div class="fotos">
+            <div class="foto"><img src="https://i.postimg.cc/4NLYK0FH/IMG-20251107-WA0122.jpg" alt="Foto dela 1"></div>
+            <div class="foto"><img src="https://i.postimg.cc/TYYy3xQD/IMG-20251107-WA0121.jpg" alt="Foto dela 2"></div>
+            <div class="foto"><img src="https://i.postimg.cc/65j87P1G/IMG-20251107-WA0119.jpg" alt="Foto dela 3"></div>
+        </div>
+        <div class="texto">
+            Olha eu vou falar real tu é bonita pra caramba e o pior é que nem parece que tu força é teu jeito mesmo esse teu estilo meio desajeitado meio leve que chama atenção de um jeito diferente essa tua franja torta que parece que foi cortada na marra é a coisa mais tua que existe e eu acho isso foda porque combina contigo do jeito mais natural possível
+
+            <br><br>
+            Eu amo estar com você. Amo de verdade. Cada momento contigo me faz sentir que tô no lugar certo, com a pessoa certa. Quando eu tô ao teu lado, o tempo parece passar de um jeito diferente. As horas voam, e mesmo assim eu sempre quero mais. Eu gosto de te ouvir, de te olhar, de te sentir por perto. É como se o mundo ficasse mais leve, mais bonito, só porque você tá nele. E você é linda demais, de um jeito que me faz querer te olhar o tempo todo.
+            <br><br>
+            Tu é resenha daquelas pessoas que chega e muda o clima sem precisar falar muito tem hora que tu é meio esquisita e chata pra cacete mas mesmo assim eu curto é como se eu gostasse até das partes que irritam porque até elas são tuas e isso é o que me prende eu não sei explicar direito mas tu tem um peso bom uma presença que dá vontade de ficar perto
+            <br><br>
+            Não é papo de amor de novela não é real mesmo tipo querer tu do lado pra tudo pra rir pra brigar pra ficar quieto pra viver junto no que for e eu falo isso sem medo porque tu tem algo diferente tu é caos e paz ao mesmo tempo e isso é raro
+
+Então é isso eu quero tu comigo com a franja torta com o sorriso torto com o jeito torto com tudo que é teu porque tudo que é teu é o que eu quero e se for pra escolher alguém pra ficar junto eu escolho tu e pronto
+        </div>
+        <div class="pergunta">
+            Quer ficar comigo para todo sempre?
+        </div>
+        <div class="btns-opcoes">
+            <button class="btn-opcao" onclick="responder('Eu sabia! Você é o meu sonho realizado! 💖😻')">Sim!!! 💖</button>
+            <button class="btn-opcao" onclick="responder('Eu te amo muito, muito, muito! Para sempre juntos! 😽💞')">Claro que sim!!! 😻</button>
+        </div>
+        <div class="assinatura">
+            Com todo o carinho, o ser que mais te adora em todo esse planeta! 💌
+        </div>
+    </div>
+    <script>
+    // Confetti animation
+    function confettiRain(tipoMsg) {
+        const confetti = document.getElementById("confetti");
+        const heart = '<img class="confetti-piece" src="https://upload.wikimedia.org/wikipedia/commons/3/3e/Emoji_u2764.svg">';
+        const kitty = '<img class="confetti-piece" src="https://pngimg.com/d/hello_kitty_PNG34.png">';
+        let pieces = '';
+        // Distribui corações e Hello Kittys aleatoriamente
+        for(let i=0;i<16;i++) {
+            let left = Math.random()*90+5;
+            let delay = Math.random()*0.3;
+            let type = Math.random() > 0.5 ? heart : kitty;
+            pieces += type.replace('class="confetti-piece"', 
+                `class="confetti-piece" style="left:${left}vw;animation-delay:${delay}s"`);
+        }
+        confetti.innerHTML = pieces;
+        // Remove depois de 2s
+        setTimeout(()=>{confetti.innerHTML='';},1800);
+    }
+    // Mensagem animada após clicar
+    function responder(msg) {
+        confettiRain();
+        const final = document.getElementById("msgFinal");
+        const caixa = document.getElementById("caixaMsg");
+        caixa.innerHTML = `<span class="emoji">💖✨</span>${msg}<span class="emoji">✨💖</span>`;
+        final.classList.add("active");
+        setTimeout(()=>{final.classList.remove("active");},3800);
+    }
+    </script>
+</body>
+</html>
